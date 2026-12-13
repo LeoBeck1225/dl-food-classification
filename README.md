@@ -121,6 +121,35 @@ dl-food-classification/
 验证集是从训练集里分层抽的 10%，与训练集同源；测试集是官方划分，构图更“典型”。
 因此**以测试集 81.49% 作为最终指标**，验证集仅用于选模型。
 
+### 5.3 消融实验：数据增强对比
+
+为验证「增强是否真的有用」，在**完全相同的训练配置**下只改变增强策略，跑第二组实验。
+
+两组配置对照（其余超参一致：ResNet18、AdamW 3e-4、10 epoch、bs=64、bf16、label smoothing 0.1）：
+
+| 项 | 组 A：baseline | 组 B：strong aug |
+|---|---|---|
+| RandomResizedCrop(224, 0.7–1.0) | ✅ | ✅ |
+| RandomHorizontalFlip | ✅ | ✅ |
+| ColorJitter(0.2, 0.2, 0.2) | ✅ | ✅ |
+| **RandAugment(2, 9)** | ❌ | ✅ |
+| **RandomErasing(p=0.25)** | ❌ | ✅ |
+| **Mixup(α=0.2) / CutMix(α=1.0)** | ❌ | ✅（各 50% 概率） |
+| 日志 | `results/train_baseline10.csv` | `results/train_aug10.csv` |
+| 权重 | `weights/best_baseline10.pth` | 训练完成后上传 |
+
+**结果（待训练完成后填入）**：
+
+| 指标 | 组 A：baseline | 组 B：strong aug | 差值 |
+|---|---|---|---|
+| 验证 Top-1（最佳 epoch） | 77.62% | _待填_ | _待填_ |
+| 测试 Top-1 | 81.49% | _待填_ | _待填_ |
+| 测试 Top-5 | 95.21% | _待填_ | _待填_ |
+| 训练耗时 | 56 min | _待填_ | _待填_ |
+
+> 实验状态：训练进行中（2026-12-13 16:33 启动）。完成后此处补数字，并加入双曲线对比图
+> `results/curve_compare.png`。
+
 ## 六、运行方式
 
 ```bash
@@ -135,6 +164,10 @@ venv\Scripts\python.exe src\train.py --epochs 10 --batch-size 64 --workers 0 --a
 
 # 4) 评估（测试集 + 混淆矩阵 + 错误样例）
 venv\Scripts\python.exe src\evaluate.py --ckpt results\best_baseline10.pth --workers 0
+
+# 4b) 增强版训练与评估（消融实验）
+venv\Scripts\python.exe src\train.py --epochs 10 --batch-size 64 --workers 0 --aug strong --mixup 0.2 --cutmix 1.0 --tag aug10
+venv\Scripts\python.exe src\evaluate.py --ckpt results\best_aug10.pth --workers 0
 
 # 5) 画曲线
 venv\Scripts\python.exe src\plot_curves.py
