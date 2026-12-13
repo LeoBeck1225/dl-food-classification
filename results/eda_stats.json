@@ -1,0 +1,14 @@
+{
+  "train": 75750,
+  "test": 25250,
+  "classes": 101,
+  "per_class_min": 750,
+  "per_class_max": 750,
+  "width_min": 287,
+  "width_median": 512,
+  "width_max": 512,
+  "height_min": 218,
+  "height_median": 512,
+  "height_max": 512,
+  "distinct_sizes_in_sample": 53
+}

@@ -1,0 +1,20 @@
+# 数据与缓存
+data/
+*.pt
+*.pth
+*.ckpt
+__pycache__/
+*.pyc
+
+# 虚拟环境
+venv/
+.venv/
+
+# 结果（保留日志与图，但不传大文件）
+results/*.pth
+results/*.pt
+results/checkpoints/
+
+# 系统
+.DS_Store
+Thumbs.db
