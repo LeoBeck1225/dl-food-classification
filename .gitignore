@@ -1,4 +1,4 @@
-# 数据与缓存
+﻿# 数据与缓存
 data/
 *.pt
 *.pth
@@ -18,3 +18,7 @@ results/checkpoints/
 # 系统
 .DS_Store
 Thumbs.db
+
+# 权重目录走 LFS，需要例外
+!weights/
+!weights/*.pth
