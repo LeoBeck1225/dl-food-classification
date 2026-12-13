@@ -5,6 +5,9 @@
 
 ## 〇、审查入口
 
+**仓库地址**：https://github.com/LeoBeck1225/dl-food-classification
+
+
 | 想看什么 | 打开 |
 |---|---|
 | 作业要求与逐条对照 | [作业要求.md](作业要求.md) |
@@ -54,7 +57,7 @@ dl-food-classification/
 - [x] 基线模型（ResNet18 微调）
 - [x] 训练与评估
 - [x] 结果可视化（曲线、混淆矩阵、错误样例）
-- [ ] 归档与说明
+- [x] 归档与说明（已推送 GitHub）
 
 ## 四、数据体检结论
 
