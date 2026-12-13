@@ -6,7 +6,10 @@
 
 | 文件 | 模型 | 训练配置 | 验证 Top-1 | **测试 Top-1** | 测试 Top-5 |
 |---|---|---|---|---|---|
-| `best_baseline10.pth` | ResNet18 | 10 epoch / AdamW 3e-4 / basic aug | 77.62% | **81.49%** | **95.21%** |
+| `best_baseline10.pth` | ResNet18 | 10 epoch / basic aug | 77.62% | 81.49% | 95.21% |
+| **`best_aug10.pth`** | ResNet18 | 10 epoch / **strong aug + Mixup/CutMix** | 77.87% | **82.35%** | **95.83%** |
+
+对比实验细节见根目录 `README.md` 第 5.3 节。
 
 ## 文件信息
 
@@ -16,6 +19,12 @@
 SHA256   : 8dcebef67fa87108bb01e639b18db8ca61fbdd1653d2cf044e24c90b7fca3c16
 MD5      : e4d10a637af7ab974d874fa7e326b486
 最佳 epoch: 9
+参数量   : 11.24 M
+
+文件名   : best_aug10.pth
+大小     : 42.9 MB (44,995,467 字节)
+SHA256   : b289f7440569dbaf7440f15cfdf70f756bb4dc61bb9ed1f9d7166531e8c5d7c7
+最佳 epoch: 10
 参数量   : 11.24 M
 ```
 
